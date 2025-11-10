@@ -1,0 +1,46 @@
+/*
+ * KONU: İKİ YÖNLÜ BAĞLI LİSTELERDEN SİLME (DOUBLY LINKED LIST DELETION)
+ * YAPI: Her düğümün previous ve next işaretçileri vardır.
+ * İŞLEM: Silme, silinecek düğümün komşularının (önceki ve sonraki) işaretçilerini iki yönde de güncellemeyi gerektirir.
+ * TERİM: free(p) -> Dinamik olarak ayrılmış belleği serbest bırakır.
+ */
+// İki Yönlü Liste Düğüm Tanımı
+typedef struct doubly_list{ //
+    int info; //
+    char message[100]; //
+    struct doubly_list *previous; // Önceki düğüme işaretçi
+    struct doubly_list *next; // Sonraki düğüme işaretçi
+}DLIST; //
+
+// Silme Fonksiyonu
+DLIST *delete(int key){ //
+    DLIST *p;    
+    p = search(key); // Silinecek elemanı arar
+    
+    if (p==NULL){       
+       return NULL; // Eleman listede yok
+    } //
+    
+    if (p == first){  // Silinecek eleman İLK elemansa
+       if (first == last){  // Liste tek elemanlıysa
+          first = NULL;    // Listeyi boşalt
+          last = NULL;     //
+       } //
+       else {  // Liste birden fazla elemanlıysa
+          first = p->next;  // first'ü ikinci elemana taşı
+          first->previous = NULL; // Yeni first'ün prev'ini NULL yap
+       }    
+    }    
+    else{ // Silinecek eleman ortadaysa veya sondaysa
+       if (p == last){   // Silinecek eleman SON elemansa
+          last = p->previous; // last'ı bir önceki elemana taşı
+          last->next = NULL;  // Yeni last'ın next'ini NULL yap
+       } //
+       else { // Silinecek eleman ORTADAYSA
+          p->previous->next = p->next; // Önceki düğümü sonraki düğüme bağla
+          p->next->previous = p->previous; // Sonraki düğümü önceki düğüme bağla
+       } //
+    }    
+    free(p); // Silinen düğümün belleğini serbest bırak
+    return p; // Silinen düğümü döndür
+} //

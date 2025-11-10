@@ -1,0 +1,19 @@
+/*
+ * KONU: SIRALI ARAMA (SEQUENTIAL SEARCH) - Birincil Anahtar
+ * AÇIKLAMA: Dizinin başından sonuna kadar elemanları sırayla kontrol eder.
+ * KULLANIM: Sıralanmamış diziler veya bağlı listeler için kullanılır.
+ * AMAÇ: Anahtar bulunursa indisi, bulunamazsa -1 döndürür.
+ * KARMAŞIKLIK: En kötü durumda O(n).
+ */
+// D[]: Üzerinde arama yapılan dizi
+// key: Aranan değer
+// n: Dizinin boyutu
+int sequentialSearch(int D[], int key, int n){ //
+    int i; // Döngü sayacı
+    
+    for (i = 0; i < n; i++){ // Dizinin başından sonuna kadar döngü
+        if (D[i]== key) // Eğer mevcut eleman anahtara eşitse
+            return i;   // İndisi döndür (Başarılı arama)
+    } //
+    return -1; // Anahtar bulunamazsa -1 döndür
+} //

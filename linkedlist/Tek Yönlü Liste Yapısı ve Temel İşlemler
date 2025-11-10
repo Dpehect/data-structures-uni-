@@ -1,0 +1,45 @@
+/*
+ * KONU: TEK YÖNLÜ BAĞLI LİSTELER (SINGLY LINKED LISTS)
+ * YAPI: Her düğüm, bir sonraki düğümün adresini tutan bir işaretçi içerir.
+ * TERİM: struct linkedList *next; -> Sonraki düğümü gösteren İşaretçi (Pointer).
+ * TERİM: NULL -> Listenin sonunu gösteren boş işaretçi değeri.
+ */
+
+// Düğüm Tanımı
+typedef struct linkedList{ //
+    int info; // Düğümün tuttuğu bilgi
+    char message[100]; //
+    struct linkedList *next; // Sonraki düğüme işaretçi
+}SIMPLE_LIST; //
+
+// Başlangıç ve Son işaretçileri
+SIMPLE_LIST *first = NULL; // Listenin ilk düğümü
+SIMPLE_LIST *last = NULL; // Listenin son düğümü
+
+// Listeye Sona Ekleme
+int insert(SIMPLE_LIST *p){ //
+    if (first != NULL){  // Liste boş değilse
+       last->next = p;   // Mevcut sonun next'i yeni düğümü gösterir
+       p->next = NULL;   // Yeni düğümün next'i NULL
+       last = p;         // Son düğümü güncelle
+    }    
+    else {   // Liste boşsa (Tek eleman ekleniyor)
+       first = p;        // İlk düğüm yeni düğümdür
+       last = p;         // Son düğüm de yeni düğümdür
+       p->next = NULL;   //
+    }    
+    return 0; //
+}
+
+// Listede Arama (Sequential Search)
+SIMPLE_LIST *search(int key){ //
+    SIMPLE_LIST *p; //
+    p = first; // Başlangıçtan başla
+    
+    while (p){       // p NULL olana kadar (listenin sonuna kadar)
+       if (p->info == key)          //
+          return p; // Anahtar bulunduysa düğümü döndür
+       p = p->next; // Bir sonraki düğüme ilerle
+    }    
+    return NULL; // Bulunamadı
+} //

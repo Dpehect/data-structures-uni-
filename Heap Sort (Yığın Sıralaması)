@@ -1,0 +1,73 @@
+/*
+ * KONU: YIĞIN SIRALAMASI (HEAP SORT)
+ * PRENSİP: İkili Maksimum Yığın (Binary Max Heap) veri yapısını kullanır.
+ * AMAÇ: En büyük elemanı (kök) bulur ve listenin sonuna taşıyarak diziyi sıralar.
+ * KARMAŞIKLIK: O(n log n).
+ */
+
+// i düğümünün sol çocuğunun indeksini döndürür
+int left(int i){ //
+    return(2*i+1); //
+} //
+
+// i düğümünün sağ çocuğunun indeksini döndürür
+int right(int i){ //
+    return(2*i+2); //
+} //
+
+/*
+ * KONU: HEAPIFY FONKSİYONU
+ * AMAÇ: Yığın özelliğini (Max Heap) korur. Bir düğümden başlayarak aşağı doğru onarım yapar.
+ * TERİM: heap_size global değişken olup sıralanmamış son elemanın indeksini tutar.
+ */
+void heapify(int D[], int i){ //
+    int left_child, right_child, max, temp; //
+    left_child = left(i); // Sol çocuk indisi
+    right_child = right(i); // Sağ çocuk indisi
+    
+    // left, right ve i düğümlerinden en büyüğünü (max) bul
+    if ((left_child <= heap_size) && (D[left_child] > D[i])) //
+        max = left_child; //
+    else
+        max = i; //
+        
+    if ((right_child <= heap_size) && (D[right_child] > D[max])) //
+        max = right_child; //
+
+    // Eğer max, i. düğüm değilse, yer değiştir (exchange)
+    if (max != i){ //
+        temp = D[max]; //
+        D[max]= D[i]; //
+        D[i] = temp; //
+        heapify(D, max); // Özyinelemeli çağrı ile aşağı doğru in
+    } //
+} //
+
+/*
+ * KONU: YIĞIN OLUŞTURMA (BUILD HEAP)
+ * AMAÇ: Sıralanmamış bir diziyi Max Heap yapısına dönüştürür.
+ */
+void build_heap(int D[], int n){ //
+    int i; //
+    heap_size = n-1; // son elemanın indeksini ayarla
+    
+    // Yaprak olmayan düğümlerden (n/2 - 1) geriye doğru heapify çağır
+    for (i = (n-1)/2; i >= 0; i--) //
+        heapify(D,i); //
+} //
+
+// heapsort: Diziyi sıralar
+void heapsort(int D[], int n){ //
+    int i, temp; //
+    build_heap(D,n); // Maksimum yığını oluştur
+
+    for (i = n-1; i >= 1; i--){ // Sondan başa doğru sıralama döngüsü
+        // kök (D[0]) ile i. elemanı yer değiştir (exchange)
+        temp = D[i]; //
+        D[i] = D[0]; //
+        D[0] = temp; //
+        
+        heap_size--; // Yığın boyutunu azalt (sıralı elemanları dahil etme)
+        heapify(D,0); // Yeni kök için yığın özelliğini onar
+    } //
+} //

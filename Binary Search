@@ -1,0 +1,26 @@
+/*
+ * KONU: İKİLİ ARAMA (BINARY SEARCH)
+ * AÇIKLAMA: Yalnızca sıralanmış dizilerde ($O(\log_2 n)$) kullanılır.
+ * İŞLEM: Her adımda arama aralığını (left ve right sınırları) yarıya indirir.
+ * MANTIK: Anahtarı orta elemanla karşılaştırır, sonuca göre sol veya sağ yarıya odaklanır.
+ */
+// D[]: Sıralanmış dizi
+// N: Dizinin boyutu
+// key: Aranan değer
+int binarySearch(int D[], int N, int key) { //
+    int left =0;    // Aramanın sol sınırı
+    int right = N –1; // Aramanın sağ sınırı
+    int middle;       // Orta indis
+
+    while (left <= right) { // Arama aralığı geçerli olduğu sürece
+        middle = (left + right)/2; // Orta indisi hesapla
+        
+        if (key == D[middle]) // Anahtar tam ortadaysa
+            return middle; // İndisi döndür (bulundu)
+        else if (key > D[middle]) // Anahtar ortadakinden büyükse
+            left = middle + 1; // Sol sınırı sağa kaydır (sağ yarıya odaklan)
+        else // Anahtar ortadakinden küçükse
+            right  = middle – 1; // Sağ sınırı sola kaydır (sol yarıya odaklan)
+    } //
+    return –1; // Bulunamadı
+} //

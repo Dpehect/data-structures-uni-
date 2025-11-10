@@ -1,0 +1,37 @@
+/*
+ * KONU: HIZLI SIRALAMA (QUICKSORT) - PARÇALAMA
+ * PRENSİP: "Böl ve Yönet" (Divide and Conquer). Zor işi parçalama sırasında yapar.
+ * İŞLEM: Pivot etrafında diziyi iki alt parçaya (küçükler ve büyükler) ayırır.
+ * KARMAŞIKLIK: Ortalama O(n log n), En Kötü O(n^2).
+ */
+// quicksort: Diziyi parçalar ve alt parçaları özyinelemeli sıralar
+void quicksort(int D[], int left, int right) { //
+
+    int k, j, q, temp; // k: Sol işaretçi, j: Sağ işaretçi, q: Pivot
+    
+    // Parçalama işlemi için başlangıç ayarları
+    k = left; // Sol işaretçi
+    j = right; // Sağ işaretçi
+
+    q = D[(left+right)/2];   // Pivot (orta eleman)
+
+    do{ // Parçalama döngüsü
+        while ((D[k] < q) && (k < right)) // Sol işaretçiyi ilerlet
+            k++; //
+        while ((D[j] > q) && (j > left)) // Sağ işaretçiyi geri al
+            j--; //
+            
+        if (k <= j) { // İşaretçiler birbirini geçmediyse, yer değiştir (exchange)
+            temp = D[k]; //
+            D[k] = D[j]; //
+            D[j] = temp; //
+            k++;    j--; // İşaretçileri hareket ettir
+        } //
+    }while(k <= j); // İşaretçiler birbirini geçene kadar devam et
+
+    // Özyinelemeli olarak her parçayı sırala
+    if (left < j) // Sol parçayı sırala
+        quicksort(D, left, j); //
+    if (k < right) // Sağ parçayı sırala
+        quicksort(D, k, right); //
+} //

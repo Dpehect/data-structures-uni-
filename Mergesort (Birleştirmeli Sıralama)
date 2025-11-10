@@ -1,0 +1,60 @@
+/*
+ * KONU: BİRLEŞTİRMELİ SIRALAMA (MERGESORT) - BÖLME (Divide)
+ * PRENSİP: "Böl ve Yönet" (Divide and Conquer) stratejisi. Özyinelemeli çalışır.
+ * AMAÇ: Listeyi tek eleman kalana kadar sürekli ikiye bölmek.
+ * KARMAŞIKLIK: O(n log n).
+ */
+// mergesort: Özyinelemeli olarak diziyi ikiye böler (Divide)
+void mergesort(int D[], int left, int right) { //
+    int k; //
+    
+    if (left < right) { // Tek eleman kalmadıysa bölme devam eder
+       k = (left + right)/2;  // Orta noktanın indeksi      
+       
+       mergesort(D, left, k);       // Sol yarımı sırala
+       mergesort(D, k+1, right);    // Sağ yarımı sırala
+       
+       merge(D, left, k, right);    // İki yarımı birleştir
+    } 
+}
+
+/*
+ * KONU: BİRLEŞTİRMELİ SIRALAMA (MERGESORT) - BİRLEŞTİRME (Merge)
+ * AMAÇ: İki sıralanmış yarımı tek bir sıralanmış dizide birleştirmek.
+ * İŞLEM: Geçici bir dizi (M[]) kullanarak iki yarımı karşılaştırır ve sıralı kopyalar.
+ * TERİM: MAX_SIZE, geçici dizinin maksimum boyutudur.
+ */
+const int MAX_SIZE = maximum-number-of-items-in-array; // Dizi boyutu
+
+void merge(int D[], int left, int k, int right) { //
+    int i, j, l = 0;    //
+    int M[MAX_SIZE]; // Geçici dizi (temporary array)
+    
+    // İki yarımı karşılaştırıp M'ye kopyalar
+    for (i=left, j=k+1; (i <= k) && (j <= right); ) { //
+       if (D[i] < D[j]) {            //
+            M[l] = D[i]; // Sol eleman küçükse al
+            i++;          //
+            l++;       //
+       }       
+       else {             //
+             M[l] = D[j]; // Sağ eleman küçükse al
+             j++;           //
+             l++;       //
+       }    
+    } 
+    // Kalan elemanları M'ye kopyala
+    while (i <= k){ // Sol yarıdan kalanlar
+       M[l] = D[i]; //
+       i++;       //
+       l++;    //
+    }    
+    while (j <= right){ // Sağ yarıdan kalanlar
+       M[l] = D[j];       //
+       j++;           //
+       l++;    //
+    }    
+    // M'yi D'ye kopyala
+    for (i = left, l = 0; i <= right; i++, l++) //
+       D[i] = M[l]; //
+}

@@ -1,0 +1,20 @@
+/*
+ * KONU: EKLEMELİ SIRALAMA (INSERTION SORT)
+ * AMAÇ: Listede sıralanmamış elemanı alıp, sıralanmış kısma doğru yere ekler.
+ * İŞLEM: Büyük elemanları sağa doğru kaydırarak (shift operation) boşluk yaratır.
+ * KARMAŞIKLIK: O(n^2).
+ */
+// D[]: Dizi, n: Boyut
+void insertionSort(int D[], int n) { //
+    int i, k, key; //
+    
+    for (i = 1; i < n; i++)    { // i=1'den başla
+        key = D[i]; // Eklenecek eleman
+        
+        // Geriye doğru kaydırma döngüsü
+        for (k = i-1; k>=0 && key <= D[k]; k--) //
+          D[k+1] = D[k]; // Büyük elemanları sağa kaydır (shift operation)
+          
+        D[k+1] = key;    // Key'i doğru yere yerleştir (insert key)
+    } //
+}

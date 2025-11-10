@@ -1,0 +1,34 @@
+/*
+ * KONU: SIRALI ARAMA - İkincil Anahtar (Secondary Key)
+ * AÇIKLAMA: Birden fazla kaydın eşleşmesine izin veren (örn., aynı soyadı) anahtarlar için kullanılır.
+ * İŞLEM: Eşleşen tüm kayıtların orijinal dizideki indeksleri Result[] dizisine kaydedilir.
+ * TERİM: strcmp(str1, str2) C'de string karşılaştırma yapar; 0 dönerse stringler eşittir.
+ */
+// Öğrenci Kayıt Yapısı Tanımı (Örnek)
+typedef struct st{ //
+    int student_id;    // Birincil Anahtar
+    char name[15];     //
+    char surname[20];  // İkincil Anahtar adayı
+    char department[40]; //
+    float gpa;         //
+}STUDENT; //
+
+// D[]: STUDENT kayıtlarının dizisi
+// N: Dizi boyutu
+// Result[]: Bulunan indislerin saklanacağı dizi
+// *key: Aranan anahtar (soyadı string'i)
+int secondaryKeySearch(STUDENT D[], //
+                       int N,      //
+                       int Result[], //
+                       char *key){  //
+    int i=0, k; // i: Sonuç sayacı, k: Dizi döngüsü indisi
+    
+    for (k=0; k<N; k++){ // Tüm kayıtları kontrol et
+        if (strcmp(D[k].surname,key)==0){ // strcmp = 0 demek, soyadlar eşleşti demek
+            // bulundu, Result dizisine ekle
+            Result[i]=k; // Kayıtın indisini kaydet
+            i++;         // Sonuç sayısını artır
+        } //
+    } //
+    return i; // Toplam bulunan eşleşme sayısını döndür
+} //
